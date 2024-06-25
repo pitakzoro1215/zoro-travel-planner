@@ -2,7 +2,7 @@
 
 import {Button} from "@/components/ui/button";
 import {navlinks} from "@/lib/constants";
-import {useEffect, useRef, useState} from "react";
+import {Dispatch, SetStateAction, useEffect, useRef, useState} from "react";
 import {AiOutlineClose, AiOutlineMenu} from "react-icons/ai";
 import Link from "next/link";
 import {cn} from "@/lib/utils";
@@ -86,43 +86,71 @@ const MobileMenu = ({
             setOpen(false);
           }}
         >
-          {isCurrentPathHome &&
-            navlinks.map((link) => (
-              <li key={link.id} className="hover:underline cursor-pointer">
-                <Link href={`/#${link.id}`} scroll>
-                  {link.text}
-                </Link>
-              </li>
-            ))}
-          {!isCurrentPathDashboard && isAuthenticated && (
-            <li className="cursor-pointer hover:underline">
-              <Link href="/dashboard" className="flex gap-1 justify-end items-center group">
-                <ArrowLeft className="w-4 h-4 group-hover:scale-125 transition-all duration-100 ease-linear" />
-                <span>Go back to Dashboard</span>
-              </Link>
-            </li>
-          )}
-          {isCurrentPathDashboard && (
-            <li className="cursor-pointer hover:underline">
-              <Link href="/" className="flex gap-1 justify-end items-center group">
-                <ArrowLeft className="w-4 h-4 group-hover:scale-125 transition-all duration-100 ease-linear" />
-                <span>Home</span>
-              </Link>
-            </li>
+          {isCurrentPathHome && <HomePageMenu isAuthenticated={isAuthenticated} />}
+          {isCurrentPathDashboard && <DashboardPageMenu />}
+          {!isCurrentPathDashboard && !isCurrentPathHome && (
+            <PlanPageMenu planId={planId} setOpen={setOpen} />
           )}
         </ul>
-        {!isCurrentPathDashboard && !isCurrentPathHome && (
-          <div
-            className="px-5"
-            onClick={(e) => {
-              e.stopPropagation();
-              setOpen(false);
-            }}
-          >
-            <Sidebar planId={planId} isMobile />
-          </div>
-        )}
       </aside>
+    </>
+  );
+};
+
+const HomePageMenu = ({isAuthenticated}: {isAuthenticated: boolean}) => {
+  return (
+    <>
+      {navlinks.map((link) => (
+        <li key={link.id} className="hover:underline cursor-pointer">
+          <Link href={`/#${link.id}`} scroll>
+            {link.text}
+          </Link>
+        </li>
+      ))}
+      {isAuthenticated && (
+        <li className="cursor-pointer hover:underline">
+          <Link href="/dashboard">Dashboard</Link>
+        </li>
+      )}
+    </>
+  );
+};
+
+const DashboardPageMenu = () => {
+  return (
+    <li className="cursor-pointer hover:underline">
+      <Link href="/" className="flex gap-1 justify-end items-center group">
+        <ArrowLeft className="w-4 h-4 group-hover:scale-125 transition-all duration-100 ease-linear" />
+        <span>Home</span>
+      </Link>
+    </li>
+  );
+};
+
+const PlanPageMenu = ({
+  planId,
+  setOpen,
+}: {
+  planId: string;
+  setOpen: Dispatch<SetStateAction<boolean>>;
+}) => {
+  return (
+    <>
+      <li className="cursor-pointer hover:underline">
+        <Link href="/dashboard" className="flex gap-1 justify-end items-center group">
+          <ArrowLeft className="w-4 h-4 group-hover:scale-125 transition-all duration-100 ease-linear" />
+          <span>Go back to Dashboard</span>
+        </Link>
+      </li>
+      <div
+        className="px-5"
+        onClick={(e) => {
+          e.stopPropagation();
+          setOpen(false);
+        }}
+      >
+        <Sidebar planId={planId} isMobile isPublic={false}/>
+      </div>
     </>
   );
 };

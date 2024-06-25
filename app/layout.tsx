@@ -1,17 +1,15 @@
 import type {Metadata} from "next";
 import {Montserrat_Alternates} from "next/font/google";
 import {Analytics} from "@vercel/analytics/react";
+import ConvexClientProvider from "@/app/ConvexClientProvider";
+import {ThemeProvider} from "@/contexts/ThemeProvider";
 
-import Header from "@/components/Header";
-
-import ConvexClientProvider from "./ConvexClientProvider";
-
-const inter = Montserrat_Alternates({weight: "500", subsets: ["cyrillic"]});
 import Progress from "@/components/Progress";
 import {Toaster} from "@/components/ui/toaster";
 
 import "./globals.css";
-import {ThemeProvider} from "@/contexts/ThemeProvider";
+
+const inter = Montserrat_Alternates({weight: "500", subsets: ["cyrillic"]});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.travelplannerai.online"),
@@ -51,15 +49,10 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
           enableSystem
           disableTransitionOnChange
         >
-          <ConvexClientProvider>
-            <Header />
-            <main className="flex min-h-[calc(100svh-4rem)] flex-col items-center bg-blue-50/40">
-              {children}
-              <Progress />
-              <Analytics />
-              <Toaster />
-            </main>
-          </ConvexClientProvider>
+          <ConvexClientProvider>{children}</ConvexClientProvider>
+          <Progress />
+          <Analytics />
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>
