@@ -1,10 +1,10 @@
 import Header from "@/components/dashboard/Header";
-import type {Metadata} from "next";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.travelplannerai.online"),
   title: {
-    default: "Travel Planner AI - Your Smart Travel Planner",
+    default: "Dashboard",
     template: "%s | Travel Planner AI - Your Smart Travel Planner",
   },
   description:
@@ -29,7 +29,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({children}: {children: React.ReactNode}) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <>
       <Header />

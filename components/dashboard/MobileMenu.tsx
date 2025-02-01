@@ -1,11 +1,11 @@
 "use client";
 
-import {Button} from "@/components/ui/button";
-import {useEffect, useRef, useState} from "react";
-import {AiOutlineClose, AiOutlineMenu} from "react-icons/ai";
+import { Button } from "@/components/ui/button";
+import { useEffect, useRef, useState } from "react";
+import { AiOutlineClose, AiOutlineMenu } from "react-icons/ai";
 import Link from "next/link";
-import {cn} from "@/lib/utils";
-import {ArrowLeft} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { ArrowLeft } from "lucide-react";
 
 const MobileMenu = () => {
   const [open, setOpen] = useState(false);
@@ -73,9 +73,11 @@ const MobileMenu = () => {
           }}
         >
           <li className="cursor-pointer hover:underline">
-            <Link href="/" className="flex gap-1 justify-end items-center group">
-              <ArrowLeft className="w-4 h-4 group-hover:scale-125 transition-all duration-100 ease-linear" />
-              <span>Home</span>
+            <Link
+              href="/community-plans"
+              className="flex gap-1 justify-end items-center group"
+            >
+              <span>Community Plans</span>
             </Link>
           </li>
         </ul>
